@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Poster Wall — AI Television</title>
+<meta name="description" content="Every film that premieres on AI Television gets a poster designed for its night. This is the wall: the station posters, from Opening Night to this week.">
+<link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Television">
+<meta property="og:title" content="Premieres — AI Television Release Calendar">
+<meta property="og:description" content="Premiere Nights Fridays, Series Nights Saturdays, new episodes nightly. All times Eastern. Subscribe to the station calendar.">
+<meta property="og:image" content="assets/og-badge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Premieres — AI Television Release Calendar">
+<meta name="twitter:description" content="The station's release calendar. Premiere Nights Fridays, Series Nights Saturdays, new episodes nightly.">
+<meta name="twitter:image" content="assets/og-badge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d3a03e; --gold-bright:#f0c664; --gold-deep:#9a742a;
+    --ink:#070707; --panel:#101010; --panel2:#161310;
+    --ivory:#f5efe0; --dim:#b8b0a0; --line:rgba(211,160,62,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  ::selection{background:var(--gold);color:#171106}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--ivory);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+  a{color:var(--gold-bright)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* ── top bar ─────────────────────────── */
+  header{position:sticky;top:0;z-index:10;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Cinzel',serif;font-weight:900;letter-spacing:.14em;font-size:1.05rem;color:var(--ivory);text-decoration:none;white-space:nowrap}
+  .brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:block}
+  .brand em{font-style:normal;color:var(--gold)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{color:var(--dim);text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.04em}
+  nav a:hover{color:var(--gold-bright)}
+  @media(max-width:760px){nav a:not(.btn){display:none}}
+
+  .btn{display:inline-block;text-decoration:none;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:12px 22px;font-size:.9rem;transition:.2s}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#171106;box-shadow:0 2px 18px rgba(211,160,62,.35)}
+  .btn-gold:hover{filter:brightness(1.08)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-bright);background:transparent}
+  .btn-ghost:hover{background:rgba(211,160,62,.12)}
+  nav .btn{padding:9px 16px}
+
+  /* ── page head ─────────────────────────── */
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.34em;font-size:.75rem;text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.06;letter-spacing:.02em}
+  h1 .gold{background:linear-gradient(180deg,#f7dc9a,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);font-size:1.06rem;margin-top:14px;max-width:44em}
+  .sub b{color:var(--ivory)}
+
+  /* ── sections ─────────────────────────── */
+  section{padding:56px 0 0}
+  .sec-kicker{color:var(--gold);font-weight:700;letter-spacing:.3em;font-size:.72rem;text-transform:uppercase}
+  h2{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.7rem,3.6vw,2.5rem);margin:12px 0 14px;line-height:1.15}
+  .sec-head p{color:var(--dim);font-size:1.03rem;max-width:44em}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:34px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+  .card-body{padding:14px 16px 16px}
+  .card-body h3{font-family:'Cinzel',serif;font-size:1.02rem;letter-spacing:.04em;color:var(--ivory)}
+  .card-body p{color:var(--gold-bright);font-size:.88rem;font-weight:600;margin-top:4px}
+  .board{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;gap:18px;align-items:baseline;padding:16px 20px;background:var(--panel);border-top:1px solid rgba(211,160,62,.14)}
+  .row:first-child{border-top:0}
+  .row:nth-child(even){background:var(--panel2)}
+  .row-date{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);letter-spacing:.08em;font-size:.85rem;min-width:118px;white-space:nowrap}
+  .row-main h4{font-size:1rem;color:var(--ivory);font-weight:600}
+  .row-main p{color:var(--dim);font-size:.9rem}
+  .board-note{color:var(--dim);font-size:.88rem;margin-top:14px}
+  @media(max-width:640px){.row{flex-direction:column;gap:2px}.row-date{min-width:0}}
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+  footer{border-top:1px solid var(--line);padding:38px 0 46px;text-align:center;margin-top:72px}
+  footer .fight{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+  footer p{color:var(--dim);font-size:.9rem;margin-top:10px}
+
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:26px 20px;margin-bottom:10px}
+  .pcard{margin:0}
+  .poster{aspect-ratio:2/3;background-size:cover;background-position:center top;border:1px solid var(--line);border-radius:10px;background-color:#0c0c0c;-webkit-user-drag:none;user-select:none}
+  .pcard figcaption{padding:11px 2px 0}
+  .pcard h3{font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:.04em;color:var(--ivory)}
+  .pcard p{color:var(--gold-bright);font-size:.84rem;font-weight:600;margin-top:3px}
+  .note{color:var(--dim);font-size:.9rem;max-width:46em;margin-top:26px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/favicon.jpg" width="800" height="800" alt="AI Television robot seal">AI <em>TELEVISION</em></a>
+    <nav>
+      <a href="index.html#premiere">Premiere Night</a>
+      <a href="index.html#series">Series Night</a>
+      <a href="premieres.html">Premieres</a>
+      <a href="posters.html">Poster Wall</a>
+      <a href="index.html#filmmakers">For Filmmakers</a>
+      <a href="index.html#reserve" class="btn btn-gold">Reserve Your Night</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" style="padding-top:64px">
+  <div class="kicker">The Poster Wall</div>
+  <h1>EVERY FILM GETS<br><span class="gold">ITS POSTER</span></h1>
+  <p class="sub">When a film premieres on AI Television, the station designs a poster for its night. This wall is the room so far: <b>every poster the station has made</b>, from Opening Night to this week. If your film plays here, yours goes up here.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="wall" id="wall">
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="DRAKUMA THE UNMOVED poster" style="background-image:url('img/pw-3965fa31b1.jpg')"></div>
+        <figcaption><h3>DRAKUMA THE UNMOVED</h3><p>Texas AI Guy · October 9, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="WARLOCK ARENA poster" style="background-image:url('img/pw-0dc51da193.jpg')"></div>
+        <figcaption><h3>WARLOCK ARENA</h3><p>Texas AI Guy · October 9, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="THE LAB INFECTION poster" style="background-image:url('img/pw-c6c048d574.jpg')"></div>
+        <figcaption><h3>THE LAB INFECTION</h3><p>Synthia · October 30, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="SAINTS OF BAD LUCK poster" style="background-image:url('img/pw-4a16ec0ed0.jpg')"></div>
+        <figcaption><h3>SAINTS OF BAD LUCK</h3><p>Brandon Adams · October 30, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="ANGEL poster" style="background-image:url('img/pw-53ddd17d89.jpg')"></div>
+        <figcaption><h3>ANGEL</h3><p>Asel Visual · November 6, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="PRINCE EL SAKHAWI poster" style="background-image:url('img/pw-2e0c438aae.jpg')"></div>
+        <figcaption><h3>PRINCE EL SAKHAWI</h3><p>AND3Z · November 13, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="TIMES poster" style="background-image:url('img/pw-a541906f54.jpg')"></div>
+        <figcaption><h3>TIMES</h3><p>Kimi Studio · November 13, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="THE LAST UPDATE poster" style="background-image:url('img/pw-67c6f39000.jpg')"></div>
+        <figcaption><h3>THE LAST UPDATE</h3><p>Time Traveling City · November 20, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="ALPHA MEIK poster" style="background-image:url('img/pw-7ec86642fd.jpg')"></div>
+        <figcaption><h3>ALPHA MEIK</h3><p>Soundangel Martina · November 20, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="THE DEBT poster" style="background-image:url('img/pw-f5539cde83.jpg')"></div>
+        <figcaption><h3>THE DEBT</h3><p>Zhandos Mubarak · November 27, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="WAKE UP, BABY poster" style="background-image:url('img/pw-c29d98a42d.jpg')"></div>
+        <figcaption><h3>WAKE UP, BABY</h3><p>Ross G · November 27, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="MONSTER RIDERS poster" style="background-image:url('img/pw-0cba16b3d2.jpg')"></div>
+        <figcaption><h3>MONSTER RIDERS</h3><p>Time Traveling City · November 28, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="ELSEWHERE poster" style="background-image:url('img/pw-5e63bdfdee.jpg')"></div>
+        <figcaption><h3>ELSEWHERE</h3><p>Roxanne Ducharme · November 28, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="LETI & MEIK poster" style="background-image:url('img/pw-a486a0bba5.jpg')"></div>
+        <figcaption><h3>LETI & MEIK</h3><p>Soundangel Martina · Nightly, December 5 to 25, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="BLACKBOX poster" style="background-image:url('img/pw-b38389f2e1.jpg')"></div>
+        <figcaption><h3>BLACKBOX</h3><p>Zhenis Taskaliyev · December 4, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="ALPHA MEIK & LUNA MARTINA poster" style="background-image:url('img/pw-0984f30eda.jpg')"></div>
+        <figcaption><h3>ALPHA MEIK & LUNA MARTINA</h3><p>Soundangel Martina · December 4, 2026</p></figcaption>
+      </figure>
+      <figure class="pcard">
+        <div class="poster" role="img" aria-label="THE LAST FREQUENCY poster" style="background-image:url('img/pw-66fc1f4e32.jpg')"></div>
+        <figcaption><h3>THE LAST FREQUENCY</h3><p>River Labs · December 4, 2026</p></figcaption>
+      </figure>
+    </div>
+    <p class="note">Posters are shown at web size for viewing. The print masters stay at the station, and every film remains the property of its filmmaker. Poster art on this page may not be reproduced without permission.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Your Night Is Open</div>
+      <h2>The next poster on this wall could be yours</h2>
+      <p>AI Television premieres AI films live on Friday nights, with the full presentation: a poster, a trailer spot, a live room, and an audience that came to watch. Submissions are open.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="submit.html">SUBMIT YOUR FILM</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@WatchATV1">WATCH ON YOUTUBE</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fight">AI TELEVISION — WE FIGHT FOR YOUR FILM</div>
+    <p>Watch on YouTube @WatchATV1 · Filmmaker contact: Channelaitv1@gmail.com</p>
+    <p>AI Television is founded and run by Rick Gardner.</p>
+    <p style="margin-top:6px;font-size:.8rem;color:#9a917f">© 2026 AI Television. All films remain the property of their filmmakers.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('wall').addEventListener('contextmenu', function(e){ e.preventDefault(); });
+</script>
+
+</body>
+</html>

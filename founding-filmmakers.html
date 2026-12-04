@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founding Filmmakers: AI Television</title>
+<meta name="description" content="The filmmakers who premiered on AI Television in its founding season, when all the station had was a promise and a Friday night. This wall is permanent.">
+<link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Television">
+<meta property="og:title" content="The Founding Filmmakers: AI Television">
+<meta property="og:description" content="They came first. The filmmakers of AI Television's founding season, named permanently.">
+<meta property="og:image" content="assets/og-badge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Founding Filmmakers: AI Television">
+<meta name="twitter:description" content="They came first. The filmmakers of AI Television's founding season, named permanently.">
+<meta name="twitter:image" content="assets/og-badge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d3a03e; --gold-bright:#f0c664; --gold-deep:#9a742a;
+    --ink:#070707; --panel:#101010; --panel2:#161310;
+    --ivory:#f5efe0; --dim:#b8b0a0; --line:rgba(211,160,62,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  ::selection{background:var(--gold);color:#171106}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--ivory);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+  a{color:var(--gold-bright)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Cinzel',serif;font-weight:900;letter-spacing:.14em;font-size:1.05rem;color:var(--ivory);text-decoration:none;white-space:nowrap}
+  .brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:block}
+  .brand em{font-style:normal;color:var(--gold)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{color:var(--dim);text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.04em}
+  nav a:hover{color:var(--gold-bright)}
+  @media(max-width:760px){nav a:not(.btn){display:none}}
+
+  .btn{display:inline-block;text-decoration:none;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:12px 22px;font-size:.9rem;transition:.2s}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#171106;box-shadow:0 2px 18px rgba(211,160,62,.35)}
+  .btn-gold:hover{filter:brightness(1.08)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-bright);background:transparent}
+  .btn-ghost:hover{background:rgba(211,160,62,.12)}
+  nav .btn{padding:9px 16px}
+
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(1100px 480px at 85% -10%,rgba(211,160,62,.16),transparent 60%),
+    radial-gradient(800px 500px at -10% 110%,rgba(211,160,62,.08),transparent 60%),var(--ink)}
+  .hero-in{padding:72px 0 64px;max-width:820px}
+  @media(max-width:860px){.hero-in{padding:48px 0}}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.34em;font-size:.75rem;text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.4rem,5.8vw,4.2rem);line-height:1.05;letter-spacing:.02em}
+  h1 .gold{background:linear-gradient(180deg,#f7dc9a,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{margin-top:20px;font-size:1.08rem;color:var(--dim);max-width:640px}
+  .hero-sub b{color:var(--ivory)}
+
+  section{padding:56px 0 8px}
+  .sec-head{max-width:760px;margin-bottom:30px}
+  .sec-kicker{color:var(--gold);font-weight:700;letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;margin-bottom:12px}
+  h2{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:.03em}
+  .sec-head p{color:var(--dim);margin-top:10px}
+
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:12px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:24px 22px}
+  .card .no{font-family:'Cinzel',serif;color:var(--gold-deep);font-weight:700;letter-spacing:.22em;font-size:.72rem}
+  .card h3{font-family:'Cinzel',serif;font-weight:700;font-size:1.22rem;letter-spacing:.02em;margin-top:8px;line-height:1.25}
+  .card .films{margin-top:10px;font-weight:600;color:var(--ivory);font-size:.98rem}
+  .card .when{color:var(--dim);font-size:.88rem;margin-top:4px}
+  .card .watch{margin-top:14px;font-size:.85rem;font-weight:700;letter-spacing:.05em}
+  .card .watch a{text-decoration:none}
+  .card .watch a:hover{text-decoration:underline}
+
+  .signed{padding-bottom:12px}
+  .signed p{color:var(--dim);max-width:760px}
+  .signed ul{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .signed li{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--panel)}
+  .signed li b{color:var(--ivory)}
+  .signed li span{color:var(--dim);font-size:.9rem}
+
+  .closing{padding:48px 0 64px}
+  .closing .rule{border-top:1px solid var(--line);padding-top:34px;max-width:760px}
+  .closing p{color:var(--dim)}
+  .closing p b{color:var(--ivory)}
+
+  footer{border-top:1px solid var(--line);padding:38px 0 46px;text-align:center}
+  footer .fight{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+  footer p{color:var(--dim);font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/favicon.jpg" width="800" height="800" alt="AI Television robot seal">AI <em>TELEVISION</em></a>
+    <nav>
+      <a href="index.html#premiere">Premiere Night</a>
+      <a href="index.html#series">Series Night</a>
+      <a href="premieres.html">Premieres</a>
+      <a href="posters.html">Poster Wall</a>
+      <a href="filmmakers.html">For Filmmakers</a>
+      <a href="founding-filmmakers.html">Founding Filmmakers</a>
+      <a href="submit.html" class="btn btn-gold">Submit Your Film</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="kicker">The Founding Season</div>
+    <h1>THE FOUNDING <span class="gold">FILMMAKERS</span></h1>
+    <p class="hero-sub">Before there was a station, there were these names. They trusted AI Television with their films when all we had was <b>a promise and a Friday night</b>. This wall is permanent. It names the filmmakers of the founding season, in the order they arrived, and it will never come down.</p>
+  </div>
+</div>
+
+<section id="premiered">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">The Wall</div>
+      <h2>PREMIERED IN THE FOUNDING SEASON</h2>
+      <p>Every filmmaker whose work has premiered on AI Television, in the order of their first night.</p>
+    </div>
+    <div class="wall">
+
+      <div class="card">
+        <div class="no">PREMIERE No. 001</div>
+        <h3>Texas AI Guy</h3>
+        <div class="films">DRAKUMA THE UNMOVED · WARLOCK ARENA</div>
+        <div class="when">Opening Night · October 9, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=brreD9u_obE">WATCH DRAKUMA</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=_JtbKHenyuU">WATCH WARLOCK ARENA</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Synthia</h3>
+        <div class="films">THE LAB INFECTION</div>
+        <div class="when">October 30, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=_7pNymSgOKg">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">SERIES NIGHT</div>
+        <h3>Brandon Adams · VNMSFX</h3>
+        <div class="films">SAINTS OF BAD LUCK, Episode 1</div>
+        <div class="when">October 30, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=K5M9DbOA-Eo">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">SERIES NIGHT</div>
+        <h3>Martina · Soundangel Martina</h3>
+        <div class="films">THE LIFE OF LETI &amp; MEIK, Seasons 1 &amp; 2 · ALPHA MEIK</div>
+        <div class="when">Series launched October 31, 2026 · ALPHA MEIK November 20, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=ndodJqvfjyk">WATCH THE SERIES LAUNCH</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=1vePGCQM0vI">WATCH ALPHA MEIK</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Asel Aitmatova · Asel Visual</h3>
+        <div class="films">ANGEL</div>
+        <div class="when">November 6, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=kDwTGWXc8_c">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Handri Andez · AND3Z</h3>
+        <div class="films">PRINCE EL SAKHAWI</div>
+        <div class="when">November 13, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=Dv1uYtzhQl4">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Kimi Studio</h3>
+        <div class="films">TIMES</div>
+        <div class="when">November 13, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=nbP3eI12u08">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Arie Hadianto Raharjo · Time Traveling City</h3>
+        <div class="films">THE LAST UPDATE · MONSTER RIDERS, Episode 1</div>
+        <div class="when">November 20, 2026 · November 28, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=MIT9clWmb2Y">WATCH THE LAST UPDATE</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=BBHSW5gf7EU">WATCH MONSTER RIDERS</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Zhandos Mubarak &amp; Ardak Bolatov</h3>
+        <div class="films">THE DEBT</div>
+        <div class="when">November 27, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=LTQ1Qu5BPe4">WATCH THE PREMIERE</a></div>
+      </div>
+
+      <div class="card">
+        <div class="no">PREMIERE NIGHT</div>
+        <h3>Roxanne Ducharme</h3>
+        <div class="films">ELSEWHERE</div>
+        <div class="when">November 28, 2026</div>
+        <div class="watch"><a href="https://www.youtube.com/watch?v=osyD-TsTd1U">WATCH THE PREMIERE</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="ahead">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">The Wall, Continued</div>
+      <h2>NIGHTS AHEAD, ALREADY THEIRS</h2>
+      <p>These filmmakers signed in the founding season and their films are in hand. Their premiere nights are set, and their names are already on the wall.</p>
+    </div>
+    <div class="wall">
+
+      <div class="card">
+        <div class="no">DECEMBER 4, 2026</div>
+        <h3>Zhenis Taskaliyev</h3>
+        <div class="films">BLACKBOX</div>
+        <div class="when">Premiere Night · December 4, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 4, 2026</div>
+        <h3>Cristian Ríos Gallucci</h3>
+        <div class="films">THE LAST FREQUENCY</div>
+        <div class="when">Premiere Night · December 4, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 4, 2026</div>
+        <h3>Martina · Soundangel Martina</h3>
+        <div class="films">ALPHA MEIK &amp; LUNA MARTINA</div>
+        <div class="when">World Premiere · December 4, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 5, 2026</div>
+        <h3>Hossein YB</h3>
+        <div class="films">ANGEL OF DEATH 3: THE ISLAND</div>
+        <div class="when">Short Drop · December 5, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 11, 2026</div>
+        <h3>Atem Tufan Altay</h3>
+        <div class="films">PLANET BEYOND</div>
+        <div class="when">Premiere Night · December 11, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 12, 2026</div>
+        <h3>Kateryna Nadezhdina</h3>
+        <div class="films">DARK VOWS</div>
+        <div class="when">Series Night · December 12, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 18, 2026</div>
+        <h3>David Grund · Snow Coffin Studio</h3>
+        <div class="films">THE LAST DREAMCARAVAN</div>
+        <div class="when">Premiere Night · December 18, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 19, 2026</div>
+        <h3>Manish Singh</h3>
+        <div class="films">FOUR HALLOWEEN HORROR SHORTS</div>
+        <div class="when">Program Night · December 19, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">DECEMBER 25, 2026</div>
+        <h3>Vincent Soberano</h3>
+        <div class="films">SECRET APARTMENT</div>
+        <div class="when">Premiere Night · December 25, 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="no">JANUARY 1, 2027</div>
+        <h3>Dauren Bekpaev</h3>
+        <div class="films">KOK BORI</div>
+        <div class="when">Premiere Night · January 1, 2027</div>
+      </div>
+
+      <div class="card">
+        <div class="no">JANUARY 1, 2027</div>
+        <h3>David Brogan · BroganAI</h3>
+        <div class="films">THE BUNKER</div>
+        <div class="when">Premiere Night · January 1, 2027</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="signed" class="signed">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">In Writing</div>
+      <h2>SIGNED IN THE FOUNDING SEASON</h2>
+    </div>
+    <p>Their agreements are signed and their films are on their way to the station. Their nights are set in writing the moment their films are in hand and checked.</p>
+    <ul>
+      <li><b>Asif Khan</b><br><span>KAAGA BHIDU · series · signed December 1, 2026</span></li>
+      <li><b>Alex Shin · KAI Lab</b><br><span>AI LOVE YOU · signed December 2, 2026</span></li>
+      <li><b>Shezaan Ansari</b><br><span>THE RIBBON · accepted November 29, 2026</span></li>
+      <li><b>Rano Firmansyah · Samonar</b><br><span>HOMEBOUND · agreed December 2, 2026</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <div class="rule">
+      <p><b>This wall names the filmmakers of one season only: the first.</b> It will not grow past the founding season, and it will never be taken down. Wherever AI Television goes from here, it goes standing on these names.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fight">AI TELEVISION — WE FIGHT FOR YOUR FILM</div>
+    <p>Watch on YouTube @WatchATV1 · Filmmaker contact: Channelaitv1@gmail.com</p>
+    <p>AI Television is founded and run by Rick Gardner.</p>
+    <p style="margin-top:6px;font-size:.8rem;color:#9a917f">© 2026 AI Television. All films remain the property of their filmmakers.</p>
+  </div>
+</footer>
+
+</body>
+</html>
