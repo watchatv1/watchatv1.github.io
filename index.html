@@ -96,6 +96,17 @@
   .wall .film{border:1px solid var(--line);border-radius:8px;padding:14px 20px;background:var(--panel)}
   .wall .film b{font-family:'Cinzel',serif;letter-spacing:.08em;color:var(--ivory)}
   .wall .film span{display:block;color:var(--dim);font-size:.86rem}
+  .start-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+  @media(max-width:1020px){.start-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.start-grid{grid-template-columns:1fr}}
+  .start-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .start-card img{display:block;width:100%;height:auto}
+  .start-card .sc-body{padding:16px 18px 20px}
+  .start-card h3{font-family:'Cinzel',serif;font-size:1.02rem;letter-spacing:.05em;color:var(--ivory);margin-bottom:4px}
+  .start-card .sc-by{color:var(--gold-bright);font-size:.85rem;font-weight:600;margin-bottom:8px}
+  .start-card p{color:var(--dim);font-size:.92rem;margin-bottom:12px}
+  .start-card a.sc-watch{color:var(--gold-bright);font-weight:700;letter-spacing:.04em;text-decoration:none}
+  .start-card a.sc-watch:hover{text-decoration:underline}
 
   .offer{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;margin-top:10px}
   @media(max-width:760px){.offer{grid-template-columns:1fr}}
@@ -159,6 +170,55 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">NEW PREMIERES THROUGH THE WEEK ✦ SERIES NIGHT ✦ PREMIERE NIGHT ✦ NOW RESERVING ✦ NEW PREMIERES THROUGH THE WEEK ✦ SERIES NIGHT ✦ PREMIERE NIGHT ✦ NOW RESERVING ✦&nbsp;</div>
 </div>
+
+<section id="start-here" style="padding-top:56px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">New Here?</div>
+      <h2>Start Here</h2>
+      <p style="color:var(--dim);max-width:640px">Four films that show what this station is: an epic, a voyage, a drama, and a dark fantasy. Pick one and press play.</p>
+    </div>
+    <div class="start-grid">
+      <div class="start-card">
+        <a href="https://www.youtube.com/watch?v=Dv1uYtzhQl4"><img src="img/start-here-sakhawi.jpg" alt="PRINCE EL SAKHAWI film artwork" loading="lazy"></a>
+        <div class="sc-body">
+          <h3>PRINCE EL SAKHAWI</h3>
+          <div class="sc-by">Handri Andez — Fantasy Adventure</div>
+          <p>A prince, a kingdom, and the most-watched premiere in the station's history.</p>
+          <a class="sc-watch" href="https://www.youtube.com/watch?v=Dv1uYtzhQl4">WATCH →</a>
+        </div>
+      </div>
+      <div class="start-card">
+        <a href="https://www.youtube.com/watch?v=6yQt4N-a0AA"><img src="img/start-here-planet-beyond.jpg" alt="PLANET BEYOND SAGA film artwork" loading="lazy"></a>
+        <div class="sc-body">
+          <h3>PLANET BEYOND SAGA</h3>
+          <div class="sc-by">Tufan Altay — Science Fiction</div>
+          <p>The deep-space voyage that became the station's sci-fi landmark.</p>
+          <a class="sc-watch" href="https://www.youtube.com/watch?v=6yQt4N-a0AA">WATCH →</a>
+        </div>
+      </div>
+      <div class="start-card">
+        <a href="https://www.youtube.com/watch?v=LTQ1Qu5BPe4"><img src="img/start-here-the-debt.jpg" alt="THE DEBT film artwork" loading="lazy"></a>
+        <div class="sc-body">
+          <h3>THE DEBT</h3>
+          <div class="sc-by">Zhandos Mubarak — Drama</div>
+          <p>A story of obligation and honor, and the film our founder calls the finest the station has shown.</p>
+          <a class="sc-watch" href="https://www.youtube.com/watch?v=LTQ1Qu5BPe4">WATCH →</a>
+        </div>
+      </div>
+      <div class="start-card">
+        <a href="https://www.youtube.com/watch?v=Zt1bPnUz2ac"><img src="img/start-here-last-one.jpg" alt="LAST ONE film artwork" loading="lazy"></a>
+        <div class="sc-body">
+          <h3>LAST ONE</h3>
+          <div class="sc-by">Gabriel Brien — Dark Fantasy</div>
+          <p>The dark fantasy our audience found this winter and would not stop watching.</p>
+          <a class="sc-watch" href="https://www.youtube.com/watch?v=Zt1bPnUz2ac">WATCH →</a>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:20px"><a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLMb0iimAIEoI">WATCH ALL FOUR AS A PLAYLIST</a></p>
+  </div>
+</section>
 
 <section id="premiere">
   <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Station Programs</h2>
